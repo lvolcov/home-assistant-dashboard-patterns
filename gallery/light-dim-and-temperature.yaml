@@ -1,0 +1,15 @@
+type: custom:mushroom-light-card
+entity: light.demo_dining
+name: Dining light
+use_light_color: true
+show_brightness_control: true
+collapsible_controls: false
+tap_action:
+  action: toggle
+hold_action:
+  action: more-info
+double_tap_action:
+  action: none
+icon: mdi:chandelier
+fill_container: false
+show_color_temp_control: true

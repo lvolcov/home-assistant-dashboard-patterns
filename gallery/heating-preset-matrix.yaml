@@ -1,0 +1,7 @@
+type: custom:heating-presets-card
+entity_prefix: input_number.demo_heat_
+rooms:
+- name: North room
+  room: north
+- name: South room
+  room: south

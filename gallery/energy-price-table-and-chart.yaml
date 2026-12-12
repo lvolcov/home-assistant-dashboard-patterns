@@ -1,0 +1,4 @@
+type: custom:agile-prices-card
+previous: event.demo_price_previous
+today: event.demo_price_current
+tomorrow: event.demo_price_next

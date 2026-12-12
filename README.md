@@ -2,6 +2,16 @@
 
 Dashboard examples and three small Lovelace cards for swipeable layouts, rolling price tables and heating presets. The example entities are synthetic and every fixture is safe to inspect. Use the examples as starting points for a dashboard you control.
 
+## Card gallery
+
+| Lighting and climate | LED presets | Bathroom |
+| --- | --- | --- |
+| [![Dimmable colour light with climate readings](gallery/images/light-colour-and-climate.png)](gallery/light-colour-and-climate.yaml) | [![Compact LED strip with a preset selector](gallery/images/wled-strip-preset.png)](gallery/wled-strip-preset.yaml) | [![Bathroom humidity, temperature, light and fan controls](gallery/images/bathroom-humidity-and-controls.png)](gallery/bathroom-humidity-and-controls.yaml) |
+
+[Browse all six screenshots and copyable YAML examples](gallery/README.md).
+
+## Complete dashboard examples
+
 | Pattern | What it demonstrates |
 | --- | --- |
 | [Tablet deck](examples/tablet.yaml) | Three pages with touch gestures, page buttons, equal-width panels and optional tabs inside panels |
@@ -22,9 +32,9 @@ An example package can be loaded with `homeassistant.packages.dashboard_demo: !i
 
 ## Deck configuration
 
-Use the card inside a **panel** view. Set `initial` to a page ID. Each page has an `id`, a label and one or more panels. Each panel uses either `cards` or `tabs` with a label and card list per tab. Normal Lovelace card configuration works inside those lists. Use `balanced: true` where panel children should grow to fill spare vertical space. Panel detail content scrolls locally if needed.
+Use the card inside a **panel** view. Set `initial` to a page ID. Each page has an `id`, a label and one or more panels. Each panel uses either `cards` or `tabs` with a label and card list per tab. Normal Lovelace card configuration works inside those lists. Use `balanced: true` to space panel children vertically, or `fill: true` to stretch a single card that supports expanding. Panel detail content scrolls locally if needed.
 
-Swipe right to reveal the page to the left. Swipe left to reveal the page to the right. Vertical motion and controls such as sliders and buttons keep their own gestures. Only the active page and active panel tabs are rendered, which avoids running hidden charts or camera streams. Page buttons provide the same navigation with pointer or keyboard. A hash such as `#system` is a direct link to that page.
+Swipe right to reveal the page to the left. Swipe left to reveal the page to the right. Pages follow the finger and snap into place on release. Vertical motion, sliders and buttons retain their own gestures. During a swipe the browser renders the adjacent page. It releases inactive cards afterwards to stop hidden charts and camera streams. Page buttons provide the same navigation with pointer or keyboard. A hash such as `#system` is a direct link to that page.
 
 See [layout and test guidance](DESIGN.md) for viewport measurement, visual checks and safe deployment.
 
@@ -32,7 +42,7 @@ See [layout and test guidance](DESIGN.md) for viewport measurement, visual check
 
 Copy the relevant module from `www/` and register it as a JavaScript Module using the same steps as the deck.
 
-- **Agile prices** accepts three entities with a `rates` attribute. Each row needs ISO 8601 `start` and `end` timestamps and a numerical `value_inc_vat` in pounds per kWh. Bind the sample price entities to your own feed. The sample package leaves that feed empty so it cannot present made-up prices as real. The card converts to pence, groups by local date and draws a step line across the published window. Set `compact: true` for tighter rows and a shorter plot in a wall panel.
+- **Agile prices** accepts three entities with a `rates` attribute. Each row needs ISO 8601 `start` and `end` timestamps and a numerical `value_inc_vat` in pounds per kWh. Bind the sample price entities to your own feed. The sample package leaves that feed empty so it cannot present made-up prices as real. The card converts to pence, groups by local date and draws a step line across the published window. Set `compact: true` for tighter rows. Use `stretch_chart: true` in a filling panel so the plot expands into the available space.
 - **Heating presets** expects numeric helpers named `<entity_prefix>normal_<room>`, `<entity_prefix>sleep_<room>`, `<entity_prefix>fixed_<room>` and one shared `<entity_prefix>away`. The demo package includes helpers for two synthetic rooms. Saving a preset writes only to the chosen helper. Your own heating automation can read those helpers when applying a mode.
 
 ## Troubleshooting
@@ -44,6 +54,6 @@ Copy the relevant module from `www/` and register it as a JavaScript Module usin
 
 ## Development and provenance
 
-Run `node --test --experimental-default-type=module tests/*.test.mjs`. Then load the example in Home Assistant and test with your actual browser and display. The automated tests cover gesture thresholds and the rolling price window.
+Run `node --test --experimental-default-type=module tests/*.test.mjs`. Then load the example in Home Assistant and test with your actual browser and display. The automated tests cover drag and release thresholds and the rolling price window.
 
 This project was heavily written with AI assistance. It is provided as is, without warranty. The maintainers disclaim responsibility for problems, loss or damage arising from use to the extent permitted by law. Review the code and test it in your own environment before connecting real devices.

@@ -1,0 +1,50 @@
+type: custom:stack-in-card
+cards:
+- type: custom:mushroom-light-card
+  entity: light.demo_studio
+  name: Studio light
+  use_light_color: true
+  show_brightness_control: true
+  collapsible_controls: false
+  tap_action:
+    action: toggle
+  hold_action:
+    action: more-info
+  double_tap_action:
+    action: none
+  icon: mdi:controller
+  fill_container: false
+  show_color_temp_control: true
+  card_mod:
+    style: 'ha-card { border: 0; box-shadow: none; } .actions > mushroom-button:last-of-type
+      { order: 1; } .actions > mushroom-button:first-of-type { order: 2; } .actions
+      { column-gap:5px !important; }'
+  show_color_control: true
+- type: custom:mushroom-chips-card
+  alignment: end
+  chips:
+  - type: template
+    entity: sensor.demo_studio_temperature
+    content: '{% set n = states(entity) | float(none) %}{{ (n | round | int) ~ ''°C''
+      if n is not none else ''–'' }}'
+    icon: mdi:thermometer
+    icon_color: red
+    tap_action:
+      action: more-info
+  - type: template
+    entity: sensor.demo_studio_humidity
+    content: '{% set n = states(entity) | float(none) %}{{ (n | round | int) ~ ''%''
+      if n is not none else ''–'' }}'
+    icon: mdi:water-percent
+    icon_color: blue
+    tap_action:
+      action: more-info
+  card_mod:
+    style: ha-card { --chip-spacing:1px; --chip-padding:0 2px; --chip-icon-size:12px;
+      --chip-font-size:10px; --chip-height:24px; --chip-border-width:0; --chip-box-shadow:none;
+      --chip-background:transparent; }
+card_mod:
+  style:
+    .: ha-card { position:relative; --vertical-stack-card-gap:0px; }
+    hui-vertical-stack-card$: '#root { gap:0; } #root > :last-child { position:absolute;
+      inset:0px 2px auto auto; z-index:1; }'

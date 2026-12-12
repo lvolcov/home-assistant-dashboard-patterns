@@ -1,0 +1,112 @@
+type: custom:stack-in-card
+cards:
+- type: custom:layout-card
+  layout_type: custom:grid-layout
+  layout:
+    grid-template-columns: minmax(0,1fr) 47px 37px
+    grid-gap: 0px
+    margin: '0'
+    padding: '0'
+    grid-template-areas: '"title preset link" "controls controls controls"'
+    grid-template-rows: 42px 46px
+  card_mod:
+    style:
+      grid-layout$:
+        .: '#root > * {margin:0 !important; min-width:0;}#root {align-items:center; padding:2px !important;} #root
+          > * {align-self:center;}'
+        mushroom-select-card$: .actions {padding:1px !important;}
+        mushroom-light-card$: .actions {padding:2px 5px 5px !important;}
+  cards:
+  - type: custom:button-card
+    name: Cabinet LEDs
+    show_icon: true
+    styles:
+      card:
+      - padding: 3px 2px 3px 6px
+      - min-height: 36px
+      - box-shadow: none
+      - border: 0
+      - background: transparent
+      - padding-left: 5px
+      name:
+      - white-space: normal
+      - text-align: left
+      - justify-self: start
+      - font-size: 13px
+      - font-weight: '600'
+      - line-height: '1.15'
+      grid:
+      - grid-template-areas: '"i n"'
+      - grid-template-columns: 16px minmax(0,1fr)
+      - column-gap: 4px
+      icon:
+      - width: 15px
+      - color: var(--secondary-text-color)
+    entity: light.demo_strip
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    state:
+    - value: 'on'
+      styles:
+        name:
+        - color: var(--state-light-active-color, var(--amber-color))
+    icon: mdi:led-strip-variant
+    view_layout:
+      grid-area: title
+  - type: custom:mushroom-select-card
+    entity: select.demo_strip_preset
+    name: LED preset
+    fill_container: false
+    primary_info: none
+    secondary_info: none
+    icon_type: none
+    icon: ''
+    card_mod:
+      style:
+        .: 'ha-card { border:0; box-shadow:none; background:none; } .actions { padding:0 !important; }ha-card {
+          --control-spacing: 1px !important; --mush-control-spacing:1px; } :host { --mush-control-spacing: 1px;
+          }'
+        mushroom-card$:
+          mushroom-state-item$: :host { display:none !important; }
+        mushroom-select-option-control$:
+          ha-control-select-menu$: button.select-anchor { display:flex; align-items:center; justify-content:center;
+            width:36px; height:36px; border-radius:6px; background:#171717 !important; color:#fff !important; padding:0;
+            } button .icon:first-child { display:none; } button .content { position:absolute; clip-path:inset(50%);
+            width:1px; height:1px; overflow:hidden; } button .icon { color:white; }
+    view_layout:
+      grid-area: preset
+  - type: custom:mushroom-chips-card
+    chips:
+    - type: template
+      icon: mdi:share
+      tap_action:
+        action: url
+        url_path: https://wled.example.invalid/
+    card_mod:
+      style: ha-card {--chip-height:34px;}
+    view_layout:
+      grid-area: link
+  - type: custom:mushroom-light-card
+    name: Cabinet LEDs
+    entity: light.demo_strip
+    icon: mdi:led-strip-variant
+    use_light_color: true
+    show_brightness_control: true
+    show_color_control: true
+    collapsible_controls: false
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    card_mod:
+      style: 'ha-card {border:0; box-shadow:none; background:transparent;} .actions { padding: 2px 5px 5px !important;
+        }ha-card {--control-spacing: 5px !important;}:host { --mush-control-spacing: 4px; }'
+    primary_info: none
+    secondary_info: none
+    icon_type: none
+    view_layout:
+      grid-area: controls
+card_mod:
+  style: 'ha-card {--vertical-stack-card-gap: 0px; --stack-card-gap:0px;}'
