@@ -1,6 +1,6 @@
 # Home Assistant dashboard patterns
 
-Three dashboard examples and a small Lovelace card for swipeable layouts. The example entities are synthetic and every fixture is safe to inspect. Use the examples as starting points for a dashboard you control.
+Dashboard examples and three small Lovelace cards for swipeable layouts, rolling price tables and heating presets. The example entities are synthetic and every fixture is safe to inspect. Use the examples as starting points for a dashboard you control.
 
 | Pattern | What it demonstrates |
 | --- | --- |
@@ -8,6 +8,7 @@ Three dashboard examples and a small Lovelace card for swipeable layouts. The ex
 | [Mobile](examples/mobile.yaml) | A single section column, compact controls and paired tiles |
 | [Desktop](examples/desktop.yaml) | Multiple columns, readable charts and a separate utilities section |
 | [Assets](examples/assets.yaml) | A reference dashboard for card patterns before adapting them to different screens |
+| [Detail cards](examples/detail-cards.yaml) | A rolling energy forecast and an editable preset matrix |
 
 ## Install
 
@@ -26,6 +27,13 @@ Use the card inside a **panel** view. Set `initial` to a page ID. Each page has 
 Swipe right to reveal the page to the left. Swipe left to reveal the page to the right. Vertical motion and controls such as sliders and buttons keep their own gestures. Only the active page and active panel tabs are rendered, which avoids running hidden charts or camera streams. Page buttons provide the same navigation with pointer or keyboard. A hash such as `#system` is a direct link to that page.
 
 See [layout and test guidance](DESIGN.md) for viewport measurement, visual checks and safe deployment.
+
+## Optional detail cards
+
+Copy the relevant module from `www/` and register it as a JavaScript Module using the same steps as the deck.
+
+- **Agile prices** accepts three entities with a `rates` attribute. Each row needs ISO 8601 `start` and `end` timestamps and a numerical `value_inc_vat` in pounds per kWh. Bind the sample price entities to your own feed. The sample package leaves that feed empty so it cannot present made-up prices as real. The card converts to pence, groups by local date and draws a step line across the published window.
+- **Heating presets** expects numeric helpers named `<entity_prefix>normal_<room>`, `<entity_prefix>sleep_<room>`, `<entity_prefix>fixed_<room>` and one shared `<entity_prefix>away`. The demo package includes helpers for two synthetic rooms. Saving a preset writes only to the chosen helper. Your own heating automation can read those helpers when applying a mode.
 
 ## Troubleshooting
 

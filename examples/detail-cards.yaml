@@ -1,0 +1,19 @@
+title: Reusable detail cards
+views:
+  - title: Prices
+    path: prices
+    cards:
+      - type: custom:agile-prices-card
+        previous: event.demo_price_previous
+        today: event.demo_price_current
+        tomorrow: event.demo_price_next
+  - title: Heat presets
+    path: heat-presets
+    cards:
+      - type: custom:heating-presets-card
+        entity_prefix: input_number.demo_heat_
+        rooms:
+          - name: North room
+            room: north
+          - name: South room
+            room: south
