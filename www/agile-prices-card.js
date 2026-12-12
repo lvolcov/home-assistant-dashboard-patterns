@@ -25,6 +25,7 @@ export function upcomingPriceSlots(rates, now) {
 class AgilePricesCard extends (globalThis.HTMLElement ?? class {}) {
   setConfig(config) {
     this.config = config;
+    this.classList.toggle("compact", Boolean(config.compact));
     if (this.shadowRoot) return;
     this.previous = config.previous ?? config.today.replace("_current_day_rates", "_previous_day_rates");
     this.attachShadow({ mode: "open" });
@@ -60,6 +61,9 @@ class AgilePricesCard extends (globalThis.HTMLElement ?? class {}) {
         .rate[data-band=peak] { background:#f7cccc; --rate-ink:#731e25; }
         td[aria-current=true] { outline:2px solid var(--primary-color); outline-offset:-2px; border-radius:4px; }
         .chart-card h3 { margin-bottom:6px; }
+        :host(.compact) ha-card { padding:8px; }
+        :host(.compact) th, :host(.compact) td { padding-block:1px; line-height:16px; }
+        :host(.compact) .plot { height:112px; }
         [hidden] { display:none; }
       </style>
       <ha-card>

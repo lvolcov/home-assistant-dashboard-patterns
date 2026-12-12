@@ -32,7 +32,7 @@ See [layout and test guidance](DESIGN.md) for viewport measurement, visual check
 
 Copy the relevant module from `www/` and register it as a JavaScript Module using the same steps as the deck.
 
-- **Agile prices** accepts three entities with a `rates` attribute. Each row needs ISO 8601 `start` and `end` timestamps and a numerical `value_inc_vat` in pounds per kWh. Bind the sample price entities to your own feed. The sample package leaves that feed empty so it cannot present made-up prices as real. The card converts to pence, groups by local date and draws a step line across the published window.
+- **Agile prices** accepts three entities with a `rates` attribute. Each row needs ISO 8601 `start` and `end` timestamps and a numerical `value_inc_vat` in pounds per kWh. Bind the sample price entities to your own feed. The sample package leaves that feed empty so it cannot present made-up prices as real. The card converts to pence, groups by local date and draws a step line across the published window. Set `compact: true` for tighter rows and a shorter plot in a wall panel.
 - **Heating presets** expects numeric helpers named `<entity_prefix>normal_<room>`, `<entity_prefix>sleep_<room>`, `<entity_prefix>fixed_<room>` and one shared `<entity_prefix>away`. The demo package includes helpers for two synthetic rooms. Saving a preset writes only to the chosen helper. Your own heating automation can read those helpers when applying a mode.
 
 ## Troubleshooting
@@ -44,6 +44,6 @@ Copy the relevant module from `www/` and register it as a JavaScript Module usin
 
 ## Development and provenance
 
-Run `node --test --experimental-default-type=module tests/*.test.mjs`. Then load the example in Home Assistant and test with your actual browser and display. The automated test exercises gesture thresholds.
+Run `node --test --experimental-default-type=module tests/*.test.mjs`. Then load the example in Home Assistant and test with your actual browser and display. The automated tests cover gesture thresholds and the rolling price window.
 
 This project was heavily written with AI assistance. It is provided as is, without warranty. The maintainers disclaim responsibility for problems, loss or damage arising from use to the extent permitted by law. Review the code and test it in your own environment before connecting real devices.
