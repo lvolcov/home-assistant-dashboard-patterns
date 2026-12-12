@@ -26,6 +26,7 @@ class AgilePricesCard extends (globalThis.HTMLElement ?? class {}) {
   setConfig(config) {
     this.config = config;
     this.classList.toggle("compact", Boolean(config.compact));
+    this.classList.toggle("stretch-chart", Boolean(config.stretch_chart));
     if (this.shadowRoot) return;
     this.previous = config.previous ?? config.today.replace("_current_day_rates", "_previous_day_rates");
     this.attachShadow({ mode: "open" });
@@ -64,6 +65,10 @@ class AgilePricesCard extends (globalThis.HTMLElement ?? class {}) {
         :host(.compact) ha-card { padding:8px; }
         :host(.compact) th, :host(.compact) td { padding-block:1px; line-height:16px; }
         :host(.compact) .plot { height:112px; }
+        :host(.stretch-chart) { display:grid; grid-template-rows:auto minmax(0,1fr); }
+        :host(.stretch-chart) .chart-card:not([hidden]) { display:flex; flex-direction:column; }
+        :host(.stretch-chart) .chart { flex:1; grid-template-rows:minmax(112px,1fr) auto; }
+        :host(.stretch-chart) .plot { height:auto; min-height:112px; }
         [hidden] { display:none; }
       </style>
       <ha-card>
