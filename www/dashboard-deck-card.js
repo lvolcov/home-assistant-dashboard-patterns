@@ -35,7 +35,8 @@ class DashboardDeckCard extends (globalThis.HTMLElement ?? class {}) {
         .tabs button { font-size:.72rem; min-height:25px; padding:2px 6px; }
         .content { display:flex; flex-direction:column; gap:5px; overflow:auto; overscroll-behavior:contain; min-width:0; padding:0 5px 5px; }
         .content > * { display:block; width:100%; flex:none; box-sizing:border-box; min-width:0; }
-        .balanced > * { flex:1 0 auto; }
+        .content > hui-grid-card { height:auto !important; }
+        .balanced > * { flex:1 0 auto; display:grid; align-content:center; }
         .error { margin:6px; }
         @media (max-width:650px) { .panels { grid-template-columns:minmax(0,1fr); overflow:auto; align-content:start; } section { min-height:200px; } }
       </style>
@@ -47,6 +48,7 @@ class DashboardDeckCard extends (globalThis.HTMLElement ?? class {}) {
       this.nav.append(button);
     });
     this.area.addEventListener("touchstart", (e) => {
+      this.touch = null;
       if (e.touches.length !== 1 || e.composedPath().some(node => node?.matches?.(BLOCKED))) return;
       const touch = e.touches[0];
       this.touch = { x:touch.clientX, y:touch.clientY, time:performance.now() };
@@ -66,7 +68,7 @@ class DashboardDeckCard extends (globalThis.HTMLElement ?? class {}) {
   disconnectedCallback() { window.removeEventListener("hashchange", this.syncHash); }
   set hass(hass) {
     this._hass = hass;
-    for (const card of this.visible?.values() ?? []) card.hass = hass;
+    for (const card of this.visible ?? []) card.hass = hass;
   }
   indexFromHash() {
     const index = this.config.pages.findIndex(page => location.hash === `#${page.id}`);
@@ -86,7 +88,7 @@ class DashboardDeckCard extends (globalThis.HTMLElement ?? class {}) {
     this.area.dataset.page = page.id;
     if (writeHash) history.replaceState(history.state, "", `#${page.id}`);
     this.nav.querySelectorAll("button").forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-    this.visible = new Map();
+    this.visible = new Set();
     this.area.style.setProperty("--columns", page.panels.length);
     this.area.replaceChildren(...page.panels.map(panel => this.panel(panel)));
   }
@@ -123,7 +125,7 @@ class DashboardDeckCard extends (globalThis.HTMLElement ?? class {}) {
       const elements = cards.map(config => helpers.createCardElement(config));
       elements.forEach(element => {
         if (this._hass) element.hass = this._hass;
-        this.visible.set(element, element);
+        this.visible.add(element);
       });
       body.append(...elements);
     } catch {
