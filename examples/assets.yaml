@@ -1,0 +1,17 @@
+title: Assets example
+views:
+  - title: Lighting
+    path: lights
+    cards:
+      - type: tile
+        entity: input_boolean.demo_lamp
+      - type: entities
+        entities:
+          - input_number.demo_brightness
+  - title: Heat
+    path: heat
+    cards:
+      - type: entities
+        entities:
+          - input_select.demo_heat_mode
+          - input_number.demo_target

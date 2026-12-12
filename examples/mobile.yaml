@@ -1,0 +1,27 @@
+title: Mobile example
+views:
+  - title: Home
+    path: home
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Quick controls
+            icon: mdi:toggle-switch-outline
+          - type: horizontal-stack
+            cards:
+              - type: tile
+                entity: input_boolean.demo_lamp
+              - type: tile
+                entity: input_boolean.demo_alert
+      - type: grid
+        cards:
+          - type: heading
+            heading: Heating
+            icon: mdi:radiator
+          - type: entities
+            entities:
+              - input_select.demo_heat_mode
+              - input_number.demo_target

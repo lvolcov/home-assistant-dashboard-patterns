@@ -1,0 +1,29 @@
+title: Desktop example
+views:
+  - title: Overview
+    path: overview
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Conditions
+          - type: history-graph
+            entities:
+              - input_number.demo_temperature
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energy
+          - type: history-graph
+            entities:
+              - input_number.demo_energy_price
+      - type: grid
+        cards:
+          - type: heading
+            heading: Utilities
+          - type: entities
+            entities:
+              - input_boolean.demo_service
+              - input_boolean.demo_alert

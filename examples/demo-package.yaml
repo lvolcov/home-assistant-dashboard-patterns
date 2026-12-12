@@ -1,0 +1,36 @@
+input_boolean:
+  demo_lamp:
+    name: Example lamp
+  demo_alert:
+    name: Example alert
+  demo_service:
+    name: Example service
+input_number:
+  demo_brightness:
+    name: Example brightness
+    min: 0
+    max: 100
+    unit_of_measurement: '%'
+  demo_temperature:
+    name: Example temperature
+    min: -10
+    max: 40
+    unit_of_measurement: °C
+    initial: 20
+  demo_target:
+    name: Example target
+    min: 10
+    max: 27
+    step: 0.5
+    initial: 21
+    unit_of_measurement: °C
+  demo_energy_price:
+    name: Example energy price
+    min: 0
+    max: 100
+    initial: 25
+    unit_of_measurement: p/kWh
+input_select:
+  demo_heat_mode:
+    name: Example heat mode
+    options: [Normal, Sleep, Away, Fixed]

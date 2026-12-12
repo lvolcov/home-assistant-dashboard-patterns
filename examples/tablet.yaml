@@ -1,0 +1,64 @@
+title: Tablet example
+views:
+  - title: Home
+    path: home
+    type: panel
+    cards:
+      - type: custom:dashboard-deck-card
+        initial: home
+        pages:
+          - id: lighting
+            label: Lights and energy
+            panels:
+              - title: Lighting
+                cards:
+                  - type: entities
+                    entities:
+                      - input_boolean.demo_lamp
+                      - input_number.demo_brightness
+              - title: Energy
+                cards:
+                  - type: history-graph
+                    entities:
+                      - input_number.demo_energy_price
+          - id: home
+            label: Home
+            panels:
+              - title: Conditions
+                cards:
+                  - type: tile
+                    entity: input_number.demo_temperature
+              - title: Lights and heating
+                cards:
+                  - type: tile
+                    entity: input_boolean.demo_lamp
+                  - type: entities
+                    entities:
+                      - input_number.demo_target
+              - title: Status
+                cards:
+                  - type: tile
+                    entity: input_boolean.demo_alert
+          - id: system
+            label: System and extras
+            panels:
+              - title: System
+                cards:
+                  - type: tile
+                    entity: input_boolean.demo_service
+              - title: Extras
+                tabs:
+                  - label: Tasks
+                    cards:
+                      - type: tile
+                        entity: input_boolean.demo_alert
+                  - label: Lighting
+                    cards:
+                      - type: tile
+                        entity: input_boolean.demo_lamp
+              - title: Heating
+                cards:
+                  - type: entities
+                    entities:
+                      - input_select.demo_heat_mode
+                      - input_number.demo_target
